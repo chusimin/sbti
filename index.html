@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>WTBI · 网络中毒类型指标</title>
+<meta name="description" content="一个纯沙雕的互联网中毒测试。13题测出你的网络人格，22种类型，还有超难抽的隐藏款。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0a0118;
+  --cyan:#00f0ff;
+  --magenta:#ff00d4;
+  --lime:#c6ff00;
+  --yellow:#ffe600;
+  --purple:#8b5cff;
+  --ink:#f4f0ff;
+  --card:rgba(20,8,40,.66);
+  --pixel:"Press Start 2P", monospace;
+  --cute:"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--cute);
+  overflow-x:hidden;
+  position:relative;
+  min-height:100dvh;
+}
+/* ---- 赛博沙雕背景 ---- */
+.bgwrap{position:fixed;inset:0;z-index:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen;animation:float 14s ease-in-out infinite}
+.blob.a{width:46vmax;height:46vmax;background:var(--magenta);top:-12vmax;left:-10vmax}
+.blob.b{width:40vmax;height:40vmax;background:var(--cyan);bottom:-12vmax;right:-12vmax;animation-delay:-4s}
+.blob.c{width:30vmax;height:30vmax;background:var(--purple);top:30%;right:-6vmax;animation-delay:-8s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(4vmax,-3vmax) scale(1.08)}66%{transform:translate(-3vmax,4vmax) scale(.94)}}
+.grid{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(0,240,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,0,212,.06) 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 85%)}
+.scan{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 2px,transparent 2px 4px);mix-blend-mode:overlay}
+
+/* ---- 布局 ---- */
+.app{position:relative;z-index:2;max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:18px 18px 30px}
+.screen{display:none;animation:pop .4s cubic-bezier(.2,1.2,.3,1) both;flex:1;flex-direction:column}
+.screen.on{display:flex}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+
+/* ---- 通用元件 ---- */
+.pixel{font-family:var(--pixel)}
+.chip{display:inline-block;font-family:var(--pixel);font-size:9px;letter-spacing:1px;padding:6px 10px;border:1.5px solid var(--cyan);border-radius:999px;color:var(--cyan);box-shadow:0 0 12px rgba(0,240,255,.4);background:rgba(0,240,255,.06)}
+.btn{font-family:var(--cute);font-size:19px;font-weight:400;width:100%;padding:16px;border-radius:16px;border:2px solid var(--ink);background:linear-gradient(100deg,var(--magenta),var(--purple));color:#fff;cursor:pointer;box-shadow:0 0 0 0 rgba(255,0,212,.6),4px 4px 0 rgba(0,0,0,.4);transition:transform .12s,box-shadow .2s;letter-spacing:1px}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 22px rgba(255,0,212,.8),2px 2px 0 rgba(0,0,0,.4)}
+.btn.ghost{background:transparent;border-color:var(--cyan);color:var(--cyan);box-shadow:2px 2px 0 rgba(0,0,0,.4)}
+
+/* ---- 首页 ---- */
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px}
+.glitch{font-family:var(--pixel);font-size:clamp(34px,13vw,58px);line-height:1.05;color:#fff;position:relative;text-shadow:0 0 18px rgba(0,240,255,.6)}
+.glitch::before,.glitch::after{content:"WTBI";position:absolute;left:0;top:0;width:100%}
+.glitch::before{color:var(--magenta);animation:gl1 2.4s infinite steps(2);clip-path:inset(0 0 55% 0)}
+.glitch::after{color:var(--cyan);animation:gl2 3s infinite steps(2);clip-path:inset(55% 0 0 0)}
+@keyframes gl1{0%,90%,100%{transform:translate(0)}92%{transform:translate(-3px,-2px)}96%{transform:translate(2px,1px)}}
+@keyframes gl2{0%,88%,100%{transform:translate(0)}90%{transform:translate(3px,2px)}94%{transform:translate(-2px,-1px)}}
+.subtitle{font-size:21px;color:var(--lime);text-shadow:0 0 12px rgba(198,255,0,.5)}
+.hero p.lead{font-size:16px;color:#c8b8ff;line-height:1.7;max-width:320px;margin:0}
+.emojirow{font-size:34px;letter-spacing:6px;filter:drop-shadow(0 0 8px rgba(255,0,212,.6))}
+.meta{font-family:var(--pixel);font-size:9px;color:#7a6aa8;letter-spacing:1px;margin-top:4px}
+.warn{font-size:12px;color:#6f5fa0;max-width:300px;line-height:1.6}
+
+/* ---- 答题 ---- */
+.qtop{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.bar{flex:1;height:12px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:rgba(0,0,0,.4)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));box-shadow:0 0 12px var(--lime);transition:width .35s cubic-bezier(.2,1,.3,1)}
+.qcount{font-family:var(--pixel);font-size:11px;color:var(--cyan)}
+.qbody{flex:1;display:flex;flex-direction:column;justify-content:center}
+.qemoji{font-size:54px;text-align:center;margin:6px 0 2px;filter:drop-shadow(0 0 10px rgba(0,240,255,.6));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-3deg)}}
+.qtext{font-size:24px;text-align:center;line-height:1.45;margin:0 0 20px;color:#fff}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{font-family:var(--cute);font-size:17px;text-align:left;padding:15px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.25);background:var(--card);backdrop-filter:blur(6px);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:flex-start;line-height:1.4;transition:transform .1s,border-color .2s,box-shadow .2s}
+.opt b{font-family:var(--pixel);font-size:11px;color:var(--yellow);flex:none;margin-top:3px}
+.opt:active{transform:scale(.98)}
+.opt:hover{border-color:var(--cyan);box-shadow:0 0 16px rgba(0,240,255,.35)}
+.opt.sel{border-color:var(--lime);box-shadow:0 0 20px rgba(198,255,0,.55);background:rgba(198,255,0,.1)}
+
+/* ---- 加载 ---- */
+.loadwrap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;text-align:center}
+.spinner{font-size:64px;animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loadtxt{font-family:var(--pixel);font-size:12px;color:var(--cyan);line-height:1.9}
+
+/* ---- 结果 ---- */
+.result{flex:1;display:flex;flex-direction:column;gap:14px}
+.rcard{border:2.5px solid var(--ink);border-radius:22px;padding:22px 18px;text-align:center;position:relative;overflow:hidden;background:
+  radial-gradient(120% 80% at 50% 0%,rgba(255,0,212,.25),transparent 60%),
+  var(--card);
+  backdrop-filter:blur(8px);box-shadow:0 0 30px rgba(139,92,255,.4)}
+.rcard::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 2px,transparent 2px 5px);pointer-events:none}
+.ravatar{font-size:84px;filter:drop-shadow(0 0 14px rgba(255,230,0,.7));animation:bob 2.6s ease-in-out infinite}
+.rcode{font-family:var(--pixel);font-size:38px;color:#fff;margin:6px 0 0;letter-spacing:2px;text-shadow:0 0 16px var(--cyan)}
+.rname{font-size:27px;color:var(--lime);margin:2px 0 8px}
+.rslogan{font-size:18px;color:#fff;line-height:1.5;margin:0 0 14px}
+.rrare{display:inline-flex;align-items:center;gap:6px;font-family:var(--pixel);font-size:11px;color:var(--bg);background:var(--yellow);padding:7px 12px;border-radius:999px;box-shadow:0 0 16px rgba(255,230,0,.7)}
+.rmatch{font-size:13px;color:#c8b8ff;margin-top:10px}
+.rdesc{font-size:15px;color:#d8ccff;line-height:1.7;background:rgba(0,0,0,.25);border-left:3px solid var(--magenta);padding:12px 14px;border-radius:10px;text-align:left}
+.dims{display:flex;flex-direction:column;gap:9px;background:var(--card);border:2px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 14px}
+.dims h4{font-family:var(--pixel);font-size:10px;color:var(--cyan);margin:0 0 4px;letter-spacing:1px}
+.dim{display:grid;grid-template-columns:74px 1fr 30px;align-items:center;gap:8px;font-size:13px}
+.dim .dn{color:#cdbdff}
+.dim .db{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.dim .db i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--magenta),var(--cyan));transition:width .8s cubic-bezier(.2,1,.3,1)}
+.dim .dv{font-family:var(--pixel);font-size:9px;text-align:right;color:var(--lime)}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:2px}
+.rbar{display:flex;gap:10px}
+.rbar .btn{font-size:16px;padding:13px}
+.hint{font-size:12px;color:#7a6aa8;text-align:center;line-height:1.6}
+canvas{display:none}
+.poster-modal{position:fixed;inset:0;z-index:50;background:rgba(5,0,15,.9);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;backdrop-filter:blur(4px)}
+.poster-modal.on{display:flex}
+.poster-modal img{max-width:min(86vw,360px);max-height:70dvh;border-radius:16px;box-shadow:0 0 40px rgba(255,0,212,.5)}
+.poster-modal p{font-size:14px;color:var(--lime);text-align:center;margin:0;line-height:1.6}
+.poster-modal .closex{position:absolute;top:18px;right:20px;font-family:var(--pixel);font-size:14px;color:#fff;background:none;border:none;cursor:pointer}
+footer{text-align:center;font-size:11px;color:#5a4a88;margin-top:14px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="bgwrap"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
+<div class="grid"></div>
+<div class="scan"></div>
+
+<div class="app">
+
+  <!-- ============ 首页 ============ -->
+  <section class="screen on" id="s-home">
+    <div class="hero">
+      <span class="chip">SILLY · INTERNET · TYPE</span>
+      <h1 class="glitch">WTBI</h1>
+      <div class="subtitle">网 络 中 毒 类 型 指 标</div>
+      <div class="emojirow">🕸️🤡🍉🌧️🍺</div>
+      <p class="lead">13 道题，测出你被互联网腌入味的程度。<br>22 种人格，还有<b style="color:var(--yellow)">超难抽的隐藏款</b>。</p>
+      <button class="btn" onclick="App.start()">开 始 中 毒 检 测 →</button>
+      <p class="warn">⚠️ 本测试纯属沙雕娱乐，零科学依据，请勿用于任何严肃场景。<br>结果如有雷同，那确实是你。</p>
+      <div class="meta">v1.0 · 全程不上传 · 你的抽象只有你自己知道</div>
+    </div>
+  </section>
+
+  <!-- ============ 答题 ============ -->
+  <section class="screen" id="s-quiz">
+    <div class="qtop">
+      <div class="bar"><i id="prog"></i></div>
+      <span class="qcount" id="qcount">01/13</span>
+    </div>
+    <div class="qbody">
+      <div class="qemoji" id="qemoji">🌅</div>
+      <h2 class="qtext" id="qtext">题目</h2>
+      <div class="opts" id="opts"></div>
+    </div>
+  </section>
+
+  <!-- ============ 加载 ============ -->
+  <section class="screen" id="s-load">
+    <div class="loadwrap">
+      <div class="spinner">🌀</div>
+      <div class="loadtxt" id="loadtxt">正在分析你的中毒程度...</div>
+    </div>
+  </section>
+
+  <!-- ============ 结果 ============ -->
+  <section class="screen" id="s-result">
+    <div class="result">
+      <div class="rcard" id="rcard">
+        <div class="ravatar" id="rav">🤡</div>
+        <div class="rcode" id="rcode">CODE</div>
+        <div class="rname" id="rname">名称</div>
+        <p class="rslogan" id="rslogan">slogan</p>
+        <span class="rrare" id="rrare">🌐 全网仅 3%</span>
+        <div class="rmatch" id="rmatch">匹配度 96%</div>
+      </div>
+      <p class="rdesc" id="rdesc">描述</p>
+      <div class="dims">
+        <h4>▣ 你的中毒维度报告</h4>
+        <div id="dimlist"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="App.poster()">📸 生成沙雕海报 / 当头像</button>
+        <div class="rbar">
+          <button class="btn ghost" onclick="App.start()">🔄 再测一次</button>
+          <button class="btn ghost" onclick="App.copy()">🔗 复制战绩</button>
+        </div>
+      </div>
+      <p class="hint" id="hint">截图发群里，看看谁是全场最毒 👾</p>
+      <footer>WTBI · 网络中毒类型指标 · 玩梗有益身心，沉迷请联系朋友 🍻</footer>
+    </div>
+  </section>
+</div>
+
+<div class="poster-modal" id="pmodal">
+  <button class="closex" onclick="App.closePoster()">✕ 关闭</button>
+  <img id="pimg" alt="你的WTBI海报" />
+  <p>长按图片保存 / 右键另存为<br>设成头像，让全世界知道你多毒 😎</p>
+</div>
+<canvas id="cv" width="540" height="960"></canvas>
+
+<script>
+/* =====================================================================
+   WTBI 引擎 —— 纯前端、零后端、确定性计分
+   维度: ON冲浪时长 MEME玩梗 BAT社交电量 EMO情绪 GUA吃瓜 DO行动力 WTF抽象
+   ===================================================================== */
+const DIMS = [
+  {k:'ON',  name:'冲浪时长', lo:'断网隐士', hi:'24h在线'},
+  {k:'MEME',name:'玩梗浓度', lo:'好好说话', hi:'烂梗仓库'},
+  {k:'BAT', name:'社交电量', lo:'已读不回', hi:'秒回大师'},
+  {k:'EMO', name:'情绪波动', lo:'稳如老狗', hi:'深夜破防'},
+  {k:'GUA', name:'吃瓜段位', lo:'与世无争', hi:'第一现场'},
+  {k:'DO',  name:'行动力',   lo:'收藏=学会', hi:'想到就冲'},
+  {k:'WTF', name:'抽象程度', lo:'人话十级', hi:'无人能懂'},
+];
+const ORDER = DIMS.map(d=>d.k); // 向量顺序
+
+const QUESTIONS = [
+  {e:'🌅', q:'一觉醒来，你做的第一件事是？', o:[
+    {t:'先刷半小时手机，醒不醒再说', s:{ON:2,BAT:1}},
+    {t:'第一时间看谁 @我、谁回我消息了', s:{BAT:2,ON:1}},
+    {t:'闭眼继续睡，世界与我无关', s:{EMO:1}},
+    {t:'我没醒，这只是诈尸', s:{WTF:2,EMO:1}},
+  ]},
+  {e:'💥', q:'群里突然爆发一场大战，你？', o:[
+    {t:'搬好小板凳，瓜子已就位', s:{GUA:2,ON:1}},
+    {t:'默默截图，转发到另一个群', s:{GUA:2,BAT:1}},
+    {t:'标记已读，然后悄悄退群', s:{EMO:1}},
+    {t:'亲自下场，火上浇油', s:{DO:2,BAT:1}},
+  ]},
+  {e:'🔥', q:'看到一个全新的梗，你的反应？', o:[
+    {t:'立刻学会，今天逢人就用', s:{MEME:2,DO:1}},
+    {t:'看不懂，但大受震撼', s:{WTF:1}},
+    {t:'这梗我三个月前就玩烂了', s:{MEME:2,ON:1}},
+    {t:'梗？那是啥，能吃吗', s:{}},
+  ]},
+  {e:'📱', q:'你的微信未读消息一般有多少？', o:[
+    {t:'0，一个红点都留不得', s:{BAT:2}},
+    {t:'99+，点开是不可能点开的', s:{EMO:1}},
+    {t:'看心情，想回才回', s:{BAT:1}},
+    {t:'我已经忘了我有微信', s:{WTF:1}},
+  ]},
+  {e:'🌙', q:'凌晨 1 点，你大概率在？', o:[
+    {t:'还在刷，根本停不下来', s:{ON:2,EMO:1}},
+    {t:'emo 中，给某条朋友圈点了又取消', s:{EMO:2}},
+    {t:'早睡了，养生要紧', s:{}},
+    {t:'在和网友进行深度抽象对话', s:{WTF:2,BAT:1}},
+  ]},
+  {e:'😶', q:'有人发了句你不知道怎么接的话，你？', o:[
+    {t:'哈哈哈哈哈（万能回复）', s:{MEME:1,BAT:1}},
+    {t:'已读，然后假装没看见', s:{}},
+    {t:'回个抽象表情包，让他自己悟', s:{WTF:2,MEME:1}},
+    {t:'认真打一段 500 字小作文', s:{DO:2,EMO:1}},
+  ]},
+  {e:'🛒', q:'刷到喜欢的教程/干货，你？', o:[
+    {t:'立刻收藏，仿佛已经学会', s:{GUA:1}},
+    {t:'马上跟着做，做不出来不睡', s:{DO:2}},
+    {t:'转发给朋友，独乐乐不如众乐乐', s:{BAT:1,DO:1}},
+    {t:'划走了，刷下一个', s:{ON:1}},
+  ]},
+  {e:'🎭', q:'朋友聚会上的你，更像？', o:[
+    {t:'全场气氛担当，没我就冷场', s:{BAT:2,DO:1,MEME:1}},
+    {t:'安静角落，专心玩手机', s:{ON:1}},
+    {t:'负责拍照发圈的那个', s:{DO:1,GUA:1}},
+    {t:'人在心不在，灵魂在网上冲浪', s:{ON:2,WTF:1}},
+  ]},
+  {e:'🗣️', q:'你的网络发言风格？', o:[
+    {t:'正常人说话，标点都齐全', s:{}},
+    {t:'全是缩写黑话，外人看不懂', s:{MEME:2,WTF:2}},
+    {t:'阴阳怪气，夹枪带棒', s:{WTF:1,GUA:1,MEME:1}},
+    {t:'复读 +1，别人说啥我说啥', s:{MEME:1}},
+  ]},
+  {e:'📰', q:'一个热搜爆了，你？', o:[
+    {t:'第一时间冲进去，全程跟踪', s:{GUA:2,ON:1}},
+    {t:'等个明白人出来总结', s:{GUA:1}},
+    {t:'与我无关，继续刷我的', s:{ON:1}},
+    {t:'我已经在编段子了', s:{MEME:2,DO:1}},
+  ]},
+  {e:'⚡', q:'朋友半夜发你一句"在吗"，你？', o:[
+    {t:'秒回：在！怎么了！', s:{BAT:2}},
+    {t:'明早醒来才看到', s:{}},
+    {t:'在，但我假装睡了', s:{WTF:1}},
+    {t:'回个"？"然后等他说', s:{WTF:1,MEME:1}},
+  ]},
+  {e:'🔌', q:'让你关掉网络一整天，你会？', o:[
+    {t:'浑身难受，像戒断反应', s:{ON:2,EMO:1}},
+    {t:'还行，正好清静清静', s:{}},
+    {t:'不可能发生，我做不到', s:{ON:2}},
+    {t:'关网？那是什么高科技', s:{WTF:1,ON:1}},
+  ]},
+  {e:'🍻', q:'最后一题，现在的你，状态是？', sp:true, o:[
+    {t:'清醒理智，正常人一个', s:{}},
+    {t:'有点上头，但还能聊', s:{WTF:1}},
+    {t:'笑死，我也不知道我在说啥', s:{WTF:2,MEME:1}},
+    {t:'🍺已经…不太清醒了…（老实选这个）', s:{WTF:1}, drunk:true},
+  ]},
+];
+
+/* ---- 人格库：向量顺序 = ON,MEME,BAT,EMO,GUA,DO,WTF (0=L 1=M 2=H) ---- */
+const TYPES = [
+  {code:'ADDICT',name:'网瘾末期',av:'🕸️',rare:2,  v:[2,2,2,1,2,2,1],s:'戒网？那是不可能戒网的',d:'醒着的每一秒都在网上，地铁、厕所、等红灯，无缝衔接。你不是在冲浪，你就是浪本身。'},
+  {code:'SURF',  name:'冲浪冠军',av:'🏄',rare:7,  v:[2,1,1,1,1,1,1],s:'热点还没热，我已经冲到了',d:'全网最快现场，热搜诞生3分钟内必到。你的信息差永远是负数，朋友都把你当人形热点推送。'},
+  {code:'6666',  name:'复读机',  av:'🦜',rare:8,  v:[1,2,1,1,1,0,1],s:'6，就是6，没别的想说',d:'万物皆可6。表达欲被互联网磨成了三个字，但你乐在其中——毕竟省字，省力，还合群。'},
+  {code:'MEMER', name:'烂梗仓库',av:'🤡',rare:5,  v:[1,2,1,1,1,1,2],s:'一句话八个梗，全是别人的',d:'你的脑子是个梗的回收站，张口就来，原创为零。朋友又爱又恨：好笑，但能不能说句人话。'},
+  {code:'EMO',   name:'网抑云人',av:'🌧️',rare:6, v:[2,1,0,2,1,0,1],s:'白天好好的，零点准时破防',d:'白天阳光开朗大男孩/大女孩，一过午夜十二点立刻切换成深夜诗人，文案emo到能淹死人。'},
+  {code:'GUA',   name:'吃瓜本瓜',av:'🍉',rare:5,  v:[2,1,1,1,2,0,0],s:'瓜不嫌大，事不嫌乱',d:'哪有热闹往哪钻，截图、扒皮、时间线，你比当事人还清楚。你不生产瓜，你只是瓜的搬运工。'},
+  {code:'0E',    name:'电子木鱼',av:'🪵',rare:4,  v:[1,0,0,0,0,1,1],s:'情绪？我已经修成正果了',d:'万事不萦于怀，已读不回是修行，已读乱回是顿悟。功德+1，情绪+0，主打一个无欲无求。'},
+  {code:'SHOW',  name:'显眼包',  av:'🤪',rare:3,  v:[1,2,2,1,1,2,1],s:'哪里有人群，哪里就有我的动静',d:'天生气氛组组长，群里没你能冷成北极。你的人生信条：宁可出丑，绝不冷场。'},
+  {code:'FAST',  name:'秒回侠',  av:'⚡',rare:7,  v:[1,1,2,1,1,1,0],s:'你的消息，0 秒已读已回',d:'手机焊在手上，消息一来全身雷达启动。朋友的安全感，一半来自你的秒回。'},
+  {code:'0857',  name:'已读乱回',av:'🙃',rare:6, v:[1,1,0,1,0,0,2],s:'已读，但我的回复你看不懂',d:'读是读了，回也回了，就是答非所问。对话框里全是问号，但你觉得很合理。'},
+  {code:'MARK',  name:'收藏家',  av:'📂',rare:8,  v:[1,0,0,0,1,0,0],s:'收藏从未停止，学习从未开始',d:'收藏夹塞满3000条干货，打开次数为0。你坚信：收藏=学会，马住=掌握，吃灰=典藏。'},
+  {code:'GHOST', name:'潜水员',  av:'🤿',rare:9, v:[1,0,0,0,1,0,1],s:'我什么都看，我什么都不说',d:'群里999条消息你条条看完，发言为零。透明人本人，存在感全靠偶尔的一个表情。'},
+  {code:'ANTI',  name:'杠精',    av:'🔨',rare:4,  v:[1,1,2,1,1,2,0],s:'你说得对，但是——',d:'天生反方辩手，听见结论先找漏洞。不是为了真理，纯粹是嘴痒。赢了辩论，输了朋友。'},
+  {code:'SOBER', name:'人间清醒',av:'🧊',rare:5, v:[1,0,1,0,1,1,0],s:'全网发疯，唯我尚存一丝理智',d:'热搜不追、烂梗不玩、情绪不上头。在抽象的互联网里，你是最后一个正常人，孤独但清醒。'},
+  {code:'YYGQ',  name:'阴阳大师',av:'🌗',rare:4,  v:[1,2,1,1,2,1,2],s:'哇，你可真厉害呢（阴阳）',d:'夸人像骂人，骂人像夸人。你的每句话都自带回旋镖，杀人诛心不带脏字，段位高到对方反应不过来。'},
+  {code:'CUTE',  name:'哈基米',  av:'🐱',rare:4,  v:[1,2,1,2,0,1,1],s:'哈基米哈基米，南北绿豆',d:'可爱是你的武器，发癫是你的日常。一边卖萌一边发疯，主打一个无害但抽象。'},
+  {code:'QUIT',  name:'退网战士',av:'🚪',rare:3, v:[0,0,0,1,0,0,1],s:'退退退！（三天后原地复活）',d:'每月准时宣布退网，简介改成"已隐退"，三天后又活蹦乱跳地出现。退网对你是种行为艺术。'},
+  {code:'MOMO',  name:'momo',   av:'🐾',rare:5,  v:[1,1,0,0,0,0,1],s:'我是 momo，他也是 momo',d:'藏在默认头像和统一昵称后的神秘人。匿名给你最大的安全感，发言全靠人海掩护。'},
+  {code:'MOUTH', name:'嘴替',    av:'🗣️',rare:3, v:[1,2,2,1,2,2,1],s:'你想说的，我替你骂出来了',d:'万千网友的互联网嘴替。别人憋在心里的话，你一字不差地喷出来，评论区第一高赞常驻选手。'},
+  {code:'ABS',   name:'抽象先锋',av:'👽',rare:3, v:[1,1,1,1,0,1,2],s:'听不懂？那就对了',d:'发言已脱离人类语言体系，常人需要翻译。你站在抽象的最前沿，身后空无一人。'},
+  /* —— 兜底款 —— */
+  {code:'HHHH',  name:'傻乐者',  av:'😀',rare:10, v:[1,1,1,1,1,1,1],s:'啊？哈哈哈哈哈哈',fallback:true,d:'各项均衡，主打一个没心没肺。听不懂也笑，搞不清也乐，是互联网上最让人羡慕的快乐傻子。'},
+  /* —— 隐藏款（需特殊触发）—— */
+  {code:'DRUNK', name:'抽象之神',av:'🍺',rare:0.7,v:[2,2,1,1,1,1,2],s:'？？？我刚才说啥了',hidden:true,d:'恭喜！你抽到了全网仅 0.7% 的隐藏款。理智已掉线，发言纯靠潜意识，是互联网抽象艺术的最高形态。建议放下手机，喝口水。'},
+];
+
+/* ======================= 引擎 ======================= */
+const App = (()=>{
+  let idx=0, ans=[], drunk=false, current=null;
+  const $=id=>document.getElementById(id);
+  function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0);}
+
+  // 计算每个维度的理论最大分，用于归一化
+  const MAXD={};ORDER.forEach(k=>MAXD[k]=0);
+  QUESTIONS.forEach(q=>{
+    const per={};ORDER.forEach(k=>per[k]=0);
+    q.o.forEach(o=>ORDER.forEach(k=>{if(o.s[k])per[k]=Math.max(per[k],o.s[k]);}));
+    ORDER.forEach(k=>MAXD[k]+=per[k]);
+  });
+
+  function start(){idx=0;ans=[];drunk=false;$('pmodal').classList.remove('on');render();show('s-quiz');}
+
+  function render(){
+    const q=QUESTIONS[idx];
+    $('qemoji').textContent=q.e;
+    $('qtext').textContent=q.q;
+    $('qcount').textContent=String(idx+1).padStart(2,'0')+'/'+QUESTIONS.length;
+    $('prog').style.width=(idx/QUESTIONS.length*100)+'%';
+    const box=$('opts');box.innerHTML='';
+    const labels=['A','B','C','D'];
+    q.o.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';
+      b.innerHTML='<b>'+labels[i]+'</b><span>'+o.t+'</span>';
+      b.onclick=()=>choose(i,b);
+      box.appendChild(b);
+    });
+  }
+
+  function choose(i,el){
+    document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+    el.classList.add('sel');
+    const o=QUESTIONS[idx].o[i];
+    ans[idx]=o.s;
+    if(o.drunk)drunk=true;
+    setTimeout(()=>{
+      if(idx<QUESTIONS.length-1){idx++;render();}
+      else finish();
+    },230);
+  }
+
+  function score(){
+    const raw={};ORDER.forEach(k=>raw[k]=0);
+    ans.forEach(s=>{if(s)ORDER.forEach(k=>{if(s[k])raw[k]+=s[k];});});
+    // 归一化为 0/1/2
+    const vec=ORDER.map(k=>{const r=MAXD[k]?raw[k]/MAXD[k]:0;return r<0.34?0:(r<0.67?1:2);});
+    const pct=ORDER.map(k=>MAXD[k]?Math.round(raw[k]/MAXD[k]*100):0);
+    return {vec,pct};
+  }
+
+  function match(vec){
+    // 隐藏款特殊规则优先
+    const wtf=vec[ORDER.indexOf('WTF')];
+    if(drunk && wtf===2) return {t:TYPES.find(t=>t.code==='DRUNK'),dist:0};
+    // 曼哈顿距离，最近者胜（排除隐藏款）
+    let best=null,bd=1e9;
+    TYPES.filter(t=>!t.hidden).forEach(t=>{
+      const d=t.v.reduce((a,x,i)=>a+Math.abs(x-vec[i]),0);
+      if(d<bd){bd=d;best=t;}
+    });
+    return {t:best,dist:bd};
+  }
+
+  function finish(){
+    $('prog').style.width='100%';
+    show('s-load');
+    const loadmsgs=['正在分析你的中毒程度...','正在统计你今天刷了多少小时...','正在翻译你的抽象发言...','正在和全网 999 万人对比...'];
+    let li=0;const timer=setInterval(()=>{li=(li+1)%loadmsgs.length;$('loadtxt').textContent=loadmsgs[li];},560);
+    setTimeout(()=>{clearInterval(timer);reveal();},2100);
+  }
+
+  function reveal(){
+    const {vec,pct}=score();
+    const r=match(vec);
+    const t=r.t;current={t,vec,pct};
+    const matchPct=Math.max(60,Math.round(100-r.dist/14*100));
+    $('rav').textContent=t.av;
+    $('rcode').textContent=t.code;
+    $('rname').textContent=t.name;
+    $('rslogan').textContent='「'+t.s+'」';
+    $('rrare').textContent=(t.hidden?'🎉 隐藏款 · 全网仅 ':'🌐 全网占比 ')+t.rare+'%';
+    $('rmatch').textContent='人格匹配度 '+matchPct+'%'+(t.fallback?'（你太均衡了，系统兜底）':'');
+    $('rdesc').textContent=t.d;
+    // 维度条
+    const dl=$('dimlist');dl.innerHTML='';
+    DIMS.forEach((d,i)=>{
+      const row=document.createElement('div');row.className='dim';
+      const lv=['低','中','高'][vec[i]];
+      row.innerHTML='<span class="dn">'+d.name+'</span><span class="db"><i style="width:0"></i></span><span class="dv">'+lv+'</span>';
+      dl.appendChild(row);
+      requestAnimationFrame(()=>{setTimeout(()=>{row.querySelector('i').style.width=pct[i]+'%';},60);});
+    });
+    $('hint').textContent=t.hidden?'你是万里挑一的抽象之神，速截图昭告天下 👑':'截图发群里，看看谁是全场最毒 👾';
+    show('s-result');
+  }
+
+  /* ---- 复制战绩 ---- */
+  function copy(){
+    if(!current)return;
+    const t=current.t;
+    const txt=`我的 WTBI 网络中毒人格是【${t.code} · ${t.name}】\n「${t.s}」\n全网占比 ${t.rare}%。来测测你的 👉 WTBI 网络中毒类型指标`;
+    navigator.clipboard?.writeText(txt).then(
+      ()=>toast('战绩已复制，去粘贴吧 📋'),
+      ()=>toast('复制失败，手动截图吧 📸')
+    );
+  }
+  function toast(msg){$('hint').textContent=msg;}
+
+  /* ---- 生成海报（canvas）---- */
+  function poster(){
+    if(!current)return;
+    const t=current.t,{vec,pct}=current;
+    const cv=$('cv'),x=cv.getContext('2d'),W=540,H=960;
+    // 背景
+    const g=x.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,'#1a0533');g.addColorStop(.5,'#0a0118');g.addColorStop(1,'#2a0540');
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    // 光晕
+    rGlow(x,270,250,'rgba(255,0,212,.45)',260);
+    rGlow(x,420,720,'rgba(0,240,255,.32)',240);
+    // 网格
+    x.strokeStyle='rgba(255,255,255,.05)';x.lineWidth=1;
+    for(let i=0;i<W;i+=38){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke();}
+    for(let i=0;i<H;i+=38){x.beginPath();x.moveTo(0,i);x.lineTo(W,i);x.stroke();}
+    // 顶部标签
+    x.textAlign='center';
+    x.fillStyle='#00f0ff';x.font='16px "Press Start 2P",monospace';
+    x.fillText('W T B I',270,70);
+    x.fillStyle='#8b7ac0';x.font='18px "ZCOOL KuaiLe",sans-serif';
+    x.fillText('网 络 中 毒 类 型 指 标',270,100);
+    // 头像
+    x.font='150px serif';x.fillText(t.av,270,300);
+    // 代号
+    x.fillStyle='#fff';x.font='52px "Press Start 2P",monospace';
+    x.shadowColor='#00f0ff';x.shadowBlur=22;x.fillText(t.code,270,380);x.shadowBlur=0;
+    // 名称
+    x.fillStyle='#c6ff00';x.font='38px "ZCOOL KuaiLe",sans-serif';x.fillText(t.name,270,432);
+    // slogan
+    x.fillStyle='#fff';x.font='24px "ZCOOL KuaiLe",sans-serif';
+    wrap(x,'「'+t.s+'」',270,478,460,32);
+    // 稀有度徽章
+    x.fillStyle='#ffe600';roundRect(x,150,520,240,42,21);x.fill();
+    x.fillStyle='#1a0533';x.font='15px "Press Start 2P",monospace';
+    x.fillText((t.hidden?'HIDDEN ':'')+'RARE '+t.rare+'%',270,548);
+    // 维度条
+    let yy=620;
+    x.textAlign='left';
+    DIMS.forEach((d,i)=>{
+      x.fillStyle='#cdbdff';x.font='19px "ZCOOL KuaiLe",sans-serif';
+      x.fillText(d.name,70,yy+15);
+      // 轨道
+      x.fillStyle='rgba(255,255,255,.12)';roundRect(x,210,yy+3,230,14,7);x.fill();
+      // 填充
+      const bg=x.createLinearGradient(210,0,440,0);bg.addColorStop(0,'#ff00d4');bg.addColorStop(1,'#00f0ff');
+      x.fillStyle=bg;roundRect(x,210,yy+3,Math.max(16,230*pct[i]/100),14,7);x.fill();
+      x.fillStyle='#c6ff00';x.font='13px "Press Start 2P",monospace';x.textAlign='right';
+      x.fillText(['L','M','H'][vec[i]],470,yy+16);x.textAlign='left';
+      yy+=42;
+    });
+    // 底部
+    x.textAlign='center';
+    x.fillStyle='#7a6aa8';x.font='15px "ZCOOL KuaiLe",sans-serif';
+    x.fillText('扫码或搜索 WTBI · 测测你的网络中毒人格',270,930);
+    // 输出
+    const url=cv.toDataURL('image/png');
+    $('pimg').src=url;$('pmodal').classList.add('on');
+  }
+  function closePoster(){$('pmodal').classList.remove('on');}
+  function rGlow(x,cx,cy,color,r){const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,540,960);}
+  function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+  function wrap(x,text,cx,cy,maxw,lh){
+    const chars=[...text];let line='',y=cy;
+    for(const c of chars){if(x.measureText(line+c).width>maxw){x.fillText(line,cx,y);line=c;y+=lh;}else line+=c;}
+    x.fillText(line,cx,y);
+  }
+
+  return {start,copy,poster,closePoster};
+})();
+</script>
+</body>
+</html>
